@@ -199,3 +199,25 @@ More examples and full documentation can be found [here](https://matinzd.github.
 ## License
 
 MIT
+
+## Custom Health Connect Client Version
+
+If your project uses `compileSdkVersion` lower than 35, you can configure a compatible Health Connect client version by adding this to your root `android/build.gradle`:
+
+```gradle
+buildscript {
+    ext {
+        // Use 1.0.0-alpha11 for compileSdk 34 compatibility
+        healthConnectClientVersion = "1.0.0-alpha11"
+    }
+}
+```
+
+**Version Compatibility:**
+
+| connect-client Version | Minimum compileSdk |
+|------------------------|-------------------|
+| 1.1.0-alpha11 (default) | 35 |
+| 1.0.0-alpha11 | 34 |
+
+This is useful for React Native projects that haven't upgraded to compileSdk 35 yet.
